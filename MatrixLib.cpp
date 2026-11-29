@@ -262,14 +262,15 @@ cout<<"\033[34m"<<"cache innitated\n\n"<<"\033[0m";
 vcc LRUCache::getL(vcc key){				//GET L
 
 	bool itin=0;		  			
-	Node* curr = Tail->next;
-	while (curr!=wat_lev->next){
-		if((curr->val)==key){itin = 1;}
+	Node* curr = Tail;
+	while (curr!=wat_lev){
+		curr = curr->next;
+		if((curr->val)==key){itin = 1;break;}
 	}
 					
 	if(itin){					//getL condition
 		put(key, curr->Lower, curr->Upper);
-		return curr->Lower;
+		return wat_lev->Lower;
 	}
 	else{
 		cout<<"getL crashed no key-val put. Key row1: ";
@@ -283,13 +284,14 @@ vcc LRUCache::getL(vcc key){				//GET L
 vcc LRUCache::getU(vcc key){				//GET U
 	
 	bool itin = 0;	
-	Node* curr =Tail->next;
-	while (curr!=wat_lev->next){
-		if(curr->val==key){itin = 1;}
+	Node* curr =Tail;
+	while (curr!=wat_lev){
+		curr = curr->next;
+		if(curr->val==key){itin = 1;break;}
 	}
 	if(itin){					//getL condition
 		put(key , curr->Lower, curr->Upper);
-		return curr->Upper;
+		return wat_lev->Upper;
 	}
 	else{
 		cout<<"getU crashed no key-val put. Key row1: ";
@@ -305,42 +307,37 @@ vcc LRUCache::getU(vcc key){				//GET U
 void LRUCache::put(vcc key,vcc low,vcc up){		//PUT
 cout<<"\033[34m"<<"put function started          "<<"\033[0m";
 	bool itin = 0;
-	Node* curr = Tail->next;
-	while(curr!=wat_lev->next){
-		if(curr->val==key){itin = 1;}
+	Node* curr = Tail;
+	while(curr!=wat_lev){
 		curr=curr->next;
+		if(curr->val==key){itin = 1;break;}
 	}
-	if(itin){					//put condition
-		
-
-
-
-	}
-	else{
-		if(wat_lev==Head->prev){
-			wat_lev->next = new Node;
-			wat_lev->next->prev = wat_lev;
-			wat_lev = wat_lev->next;
-			Head->prev = wat_lev;wat_lev->next = Head;		
-			
-			wat_lev->val = key;
-			wat_lev->Lower = low;
-			wat_lev->Upper = up;
-
+                if((!itin)&&(wat_lev!=Head->prev)) {
+                        wat_lev=wat_lev->next;  
+                        wat_lev->val=key;
+                        wat_lev->Lower = low;
+                        wat_lev->Upper = up;
+                }
+                else {
 			{//temp scope
-			Node* temp = Tail->next;
-			Tail->next= temp->next;
-			temp->next->prev = Tail;
-			delete temp;
-			}//killer
-		}
-		else {
-			wat_lev=wat_lev->next;	
-			wat_lev->val=key;
-			wat_lev->Lower = low;
-			wat_lev->Upper = up;
-		}
-	}
+			Node* temp = wat_lev->next;
+                        wat_lev->next = new Node;
+                        wat_lev->next->prev = wat_lev;
+                        wat_lev = wat_lev->next;
+                        temp->prev = wat_lev;wat_lev->next = temp; 
+	   		}//killer	
+                        
+                        wat_lev->val = key;
+                        wat_lev->Lower = low;
+                        wat_lev->Upper = up;
+
+                        if(!itin){curr = Tail->next;}                                       //put condition
+                        
+			curr->prev->next = curr->next;
+                        curr->next->prev = curr->prev;  
+                        delete curr;
+                        
+                }
 cout<<"\033[34m"<<"put function executed\n"<<"\033[0m";
 }
 

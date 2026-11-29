@@ -68,7 +68,7 @@ struct Node {
 	Node* prev;
 	
 	Node();
-	~Node(){cout<<"\033[31m"<<"Node destroyed "<<"\033[0m\n";}
+	~Node(){cout<<"\033[31m"<<"Node destroyed         "<<"\033[0m";}
 };
 
 struct LRUCache {
