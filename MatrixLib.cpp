@@ -229,6 +229,47 @@ catch(int myNum){
 	if(myNum==000){cout<<"A is not square";}
 	else if(myNum==001){cout<<"\n A and B dont have same rows\n";}	
             }
+}
+
+
+
+
+
+
+					//LRU cache
+
+
+Node::Node(){next=nullptr;prev=nullptr;}
+
+LRUCache::LRUCache(int capacity){
+	Head->prev = Tail; Tail->next = Head;
+	{//temp scope
+	Node* temp = Head;
+	for(int i=1;i<=capacity;i++){
+
+		Tail->next = new Node;
+		Tail->next->prev=Tail;
+		Tail->next->next=temp;
+		temp->prev = Tail->next;
+		temp = Tail-> next;
+		temp->Lower = {{-i}};
+		temp->Upper = {{i}} ;
+	}
+	}//Killer
+//Testing
+
+
 
 }
 
+vcc LRUCache::getL(vcc key){
+	return {{1},{2}};	
+}
+
+vcc LRUCache::getU(vcc key){
+	return {{1},{2}};
+}
+
+void LRUCache::put(vcc key,vcc low,vcc up){
+	return;	
+}

@@ -53,4 +53,39 @@ void invert();
 
 //Linear algebra
 vector<double> getX(vcc A, vector<double> B);
+
+
+
+//LRU cache
+
+struct Node {
+		public:
+	vcc Lower;
+	vcc Upper;
+	Node* next;
+	Node* prev;
+	
+	Node();
+};
+
+struct LRUCache {
+		public:
+	Node* Head  = new Node;
+	Node* Tail = new Node;
+	Node* wat_lev = Tail;
+
+	LRUCache(int capacity);
+	vcc getL(vcc key);
+	vcc getU(vcc key);
+	void put(vcc key,vcc low, vcc up);
+	~LRUCache(){cout<<"I will end you (LRU destructor)"<<endl;}
+
+};
+
+
+
+
+
+
+
 #endif
