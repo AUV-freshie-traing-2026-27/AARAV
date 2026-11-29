@@ -2,7 +2,8 @@
 #define MATRILIB_H
 
 #include <iostream>
-#include <vector>	
+#include <vector>
+#include <unordered_map>
 
 
 using namespace std;
@@ -66,6 +67,7 @@ struct Node {
 	Node* prev;
 	
 	Node();
+	~Node(){cout<<"Node destroyed";}
 };
 
 struct LRUCache {
@@ -73,6 +75,7 @@ struct LRUCache {
 	Node* Head  = new Node;
 	Node* Tail = new Node;
 	Node* wat_lev = Tail;
+	unordered_map<vcc,Node*> store;
 
 	LRUCache(int capacity);
 	vcc getL(vcc key);

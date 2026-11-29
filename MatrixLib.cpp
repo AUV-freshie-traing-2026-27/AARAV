@@ -164,7 +164,7 @@ try{
     if(A.size()!=A[0].size()){throw 000;}
     if(A.size()!=B.size()){throw 001;}
 int l=A.size();
-vcc L(l,vector<double> (l) );vcc Acopy=A;
+vcc L( l,vector<double> (l) );vcc Acopy=A;
 
 
 //initalise L
@@ -239,14 +239,15 @@ catch(int myNum){
 					//LRU cache
 
 
-Node::Node(){next=nullptr;prev=nullptr;}
+Node::Node(){next=nullptr;prev=nullptr;}		//Node constructor
 
-LRUCache::LRUCache(int capacity){
+LRUCache::LRUCache(int capacity){			//Constructor
 	Head->prev = Tail; Tail->next = Head;
 	{//temp scope
 	Node* temp = Head;
 	for(int i=1;i<=capacity;i++){
-
+		
+		cout<<"Node created\n";
 		Tail->next = new Node;
 		Tail->next->prev=Tail;
 		Tail->next->next=temp;
@@ -257,19 +258,53 @@ LRUCache::LRUCache(int capacity){
 	}
 	}//Killer
 //Testing
+}
 
+vcc LRUCache::getL(vcc key){				//GET L
+
+	if(store.contains(key)){
+		put(key, store[key]->Lower, store[key]->Upper);
+		return store[key]->Lower;
+	}
+	else{
+		cout<<"getL crashed no key-val put. Key row1: ";
+		for(int j=0;j< key.size();j++){cout<<key[0][j];}
+		cout<<endl;
+		return {{0}};
+       	}
+
+}
+
+vcc LRUCache::getU(vcc key){				//GET U
+	if(store.contains(key)){
+		put(key , store[key]->Lower, store[key]->Upper);
+		return store[key]->Upper;
+	}
+	else{
+		cout<<"getU crashed no key-val put. Key row1: ";
+		for(int j=0;j< key.size();j++){cout<<key[0][j];}
+		cout<<endl;
+		return {{0}};
+
+	}
 
 
 }
 
-vcc LRUCache::getL(vcc key){
-	return {{1},{2}};	
+void LRUCache::put(vcc key,vcc low,vcc up){		//PUT
+	if(store.contains(key)){
+		
+	}
+	else{
+		if(wat_lev==Head->prev){
+			
+		}
+		else{
+			
+		}
+	}
+
+
 }
 
-vcc LRUCache::getU(vcc key){
-	return {{1},{2}};
-}
 
-void LRUCache::put(vcc key,vcc low,vcc up){
-	return;	
-}
