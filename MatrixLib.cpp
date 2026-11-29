@@ -260,11 +260,18 @@ LRUCache::LRUCache(int capacity){			//Constructor
 //Testing
 }
 
+
 vcc LRUCache::getL(vcc key){				//GET L
 
-	if(store.contains(key)){
-		put(key, store[key]->Lower, store[key]->Upper);
-		return store[key]->Lower;
+	bool itin=0;		  			//it in	
+	Node* curr = Tail->next;
+	while (curr!=Head){
+		if((curr->val)==key){itin = 1;}
+	}
+						//it in
+	if(itin){
+		put(key, curr->Lower, curr->Upper);
+		return curr->Lower;
 	}
 	else{
 		cout<<"getL crashed no key-val put. Key row1: ";
@@ -276,9 +283,15 @@ vcc LRUCache::getL(vcc key){				//GET L
 }
 
 vcc LRUCache::getU(vcc key){				//GET U
-	if(store.contains(key)){
-		put(key , store[key]->Lower, store[key]->Upper);
-		return store[key]->Upper;
+	
+	bool itin = 0;	
+	Node* curr =Tail->next;
+	while (curr!=Head){
+		if(curr->val==key){itin = 1;}
+	}
+	if(itin){
+		put(key , curr->Lower, curr->Upper);
+		return curr->Upper;
 	}
 	else{
 		cout<<"getU crashed no key-val put. Key row1: ";
@@ -292,7 +305,13 @@ vcc LRUCache::getU(vcc key){				//GET U
 }
 
 void LRUCache::put(vcc key,vcc low,vcc up){		//PUT
-	if(store.contains(key)){
+	
+	bool itin = 0;
+	Node* curr = Tail->next;	
+	while(curr!=Head){
+		if(curr->val==key){itin = 1;}
+	}
+	if(itin){
 		
 	}
 	else{

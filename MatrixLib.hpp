@@ -61,6 +61,7 @@ vector<double> getX(vcc A, vector<double> B);
 
 struct Node {
 		public:
+	vcc val;
 	vcc Lower;
 	vcc Upper;
 	Node* next;
@@ -75,8 +76,8 @@ struct LRUCache {
 	Node* Head  = new Node;
 	Node* Tail = new Node;
 	Node* wat_lev = Tail;
-	unordered_map<vcc,Node*> store;
 
+	bool itin(vcc key);
 	LRUCache(int capacity);
 	vcc getL(vcc key);
 	vcc getU(vcc key);
