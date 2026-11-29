@@ -68,7 +68,7 @@ struct Node {
 	Node* prev;
 	
 	Node();
-	~Node(){cout<<"Node destroyed";}
+	~Node(){cout<<"\033[31m"<<"Node destroyed "<<"\033[0m\n";}
 };
 
 struct LRUCache {
@@ -82,7 +82,7 @@ struct LRUCache {
 	vcc getL(vcc key);
 	vcc getU(vcc key);
 	void put(vcc key,vcc low, vcc up);
-	~LRUCache(){cout<<"I will end you (LRU destructor)"<<endl;}
+	~LRUCache(){cout<<"\033[31m"<<"\n\n I will end you (LRU destructor)"<<"\033[0m"<<endl;}
 
 };
 

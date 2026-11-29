@@ -242,34 +242,32 @@ catch(int myNum){
 Node::Node(){next=nullptr;prev=nullptr;}		//Node constructor
 
 LRUCache::LRUCache(int capacity){			//Constructor
+cout<<"\033[34m"<<"cache making\n";
 	Head->prev = Tail; Tail->next = Head;
 	{//temp scope
 	Node* temp = Head;
 	for(int i=1;i<=capacity;i++){
-		
-		cout<<"Node created\n";
+		std::cout << "\033[38;5;208m" << "Node created" << "\033[0m\n";
 		Tail->next = new Node;
 		Tail->next->prev=Tail;
 		Tail->next->next=temp;
 		temp->prev = Tail->next;
 		temp = Tail-> next;
-		temp->Lower = {{-i}};
-		temp->Upper = {{i}} ;
 	}
 	}//Killer
-//Testing
+cout<<"\033[34m"<<"cache innitated\n\n"<<"\033[0m";
 }
 
 
 vcc LRUCache::getL(vcc key){				//GET L
 
-	bool itin=0;		  			//it in	
+	bool itin=0;		  			
 	Node* curr = Tail->next;
-	while (curr!=Head){
+	while (curr!=wat_lev->next){
 		if((curr->val)==key){itin = 1;}
 	}
-						//it in
-	if(itin){
+					
+	if(itin){					//getL condition
 		put(key, curr->Lower, curr->Upper);
 		return curr->Lower;
 	}
@@ -286,10 +284,10 @@ vcc LRUCache::getU(vcc key){				//GET U
 	
 	bool itin = 0;	
 	Node* curr =Tail->next;
-	while (curr!=Head){
+	while (curr!=wat_lev->next){
 		if(curr->val==key){itin = 1;}
 	}
-	if(itin){
+	if(itin){					//getL condition
 		put(key , curr->Lower, curr->Upper);
 		return curr->Upper;
 	}
@@ -305,25 +303,45 @@ vcc LRUCache::getU(vcc key){				//GET U
 }
 
 void LRUCache::put(vcc key,vcc low,vcc up){		//PUT
-	
+cout<<"\033[34m"<<"put function started          "<<"\033[0m";
 	bool itin = 0;
-	Node* curr = Tail->next;	
-	while(curr!=Head){
+	Node* curr = Tail->next;
+	while(curr!=wat_lev->next){
 		if(curr->val==key){itin = 1;}
+		curr=curr->next;
 	}
-	if(itin){
+	if(itin){					//put condition
 		
+
+
+
 	}
 	else{
 		if(wat_lev==Head->prev){
+			wat_lev->next = new Node;
+			wat_lev->next->prev = wat_lev;
+			wat_lev = wat_lev->next;
+			Head->prev = wat_lev;wat_lev->next = Head;		
 			
+			wat_lev->val = key;
+			wat_lev->Lower = low;
+			wat_lev->Upper = up;
+
+			{//temp scope
+			Node* temp = Tail->next;
+			Tail->next= temp->next;
+			temp->next->prev = Tail;
+			delete temp;
+			}//killer
 		}
-		else{
-			
+		else {
+			wat_lev=wat_lev->next;	
+			wat_lev->val=key;
+			wat_lev->Lower = low;
+			wat_lev->Upper = up;
 		}
 	}
-
-
+cout<<"\033[34m"<<"put function executed\n"<<"\033[0m";
 }
 
 
