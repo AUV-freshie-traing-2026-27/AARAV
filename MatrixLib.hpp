@@ -14,6 +14,7 @@ using vcc =vector<vector<double>>;
 	void addVector(vector<double>& A, vector<double> B);
 	void multVector(vector<double>& A,vector<double> B);
 	void multVector(vector<double>& A,double B);
+	vcc getInternal(vcc A,string flag);
 
 class matrix_init{
 public:
@@ -51,7 +52,6 @@ public:
 //Inverse
 void invert();
 };
-
 //Linear algebra
 vector<double> getX(vcc A, vector<double> B);
 

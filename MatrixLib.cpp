@@ -80,9 +80,49 @@ void multVector(vector<double>& A,double B){
 	for(int i=0;i<A.size();i++){A[i]=(A[i]*B);}
 
 }
+vcc getInternal(vcc A,string flag){
+vcc Acopy=A;
+vcc L(A.size(),vector<double>(A.size()));
+try{
+	if(flag == "identity"){
+		if(A.size()!=A[0].size()){cout<<"\n matrix is not square\n ";throw 345;}
+		else{
+			for(int i=0;i<A[0].size();i++){
+				for(int j=0;j<A[0].size();j++){
+				if(i==j){L[i][j]=1;}
+		                else{L[i][j]=0;}
+				}
+			}
+		}
+	return L;
+	}
+	else{
+		int l = A[0].size();
+		L = getInternal(A , "identity");
+		for(int i=0;i<A[0].size();i++){
+			for(int k=0;k<l;k++){
+				if(k==i){
+					if(A[k][i]==0&&k==(l-1)){A=Acopy;throw 000; }      //if last diagonal elemnt is 0(others have been set 1)
+					else if(A[k][i]==0){int p=0;while(A[p][i]==0&&p<l){p++;if(p==l){throw 002;}} addVector(A[k],A[p]);}//ifdiagonalelement is0
+				}
+ 				else if(k>i){
+					vector<double> p=A[i];
+					double a=A[k][i]/A[i][i];
+					multVector(p,-a);
+					L[k][i]=a;
+					addVector(A[k],p);
+				}
+			}
+		}
+	if(flag == "lower") return L;	
+	if(flag == "upper") return A; 
+	}
+}
+catch(int myNum){
+	cout<<"Error: "<<myNum;
+}
 
-
-
+} // get internal end
 
 							//Matrix inversion
 
@@ -90,18 +130,8 @@ void multVector(vector<double>& A,double B){
 void matrix_init::invert(){
 //Identity Matrix
 vcc arrcopy=arr;
-vcc Iden(arr.size(),vector<double>(arr.size()));
+vcc Iden = getInternal(arr ,"identity");
 try{
-if(arr.size()!=arr[0].size()){cout<<"\n matrix is not square\n ";throw 345;}
-else{
-for(int i=0;i<arr[0].size();i++){
-        for(int j=0;j<arr[0].size();j++){
-                if(i==j){Iden[i][j]=1;}
-                else{Iden[i][j]=0;}
-                }
-
-        }
-}
 
 //Row echelon form
     if(arr.size()!=arr[0].size()){arr=arrcopy;throw 345; }
@@ -164,36 +194,8 @@ try{
     if(A.size()!=A[0].size()){throw 000;}
     if(A.size()!=B.size()){throw 001;}
 int l=A.size();
-vcc L( l,vector<double> (l) );vcc Acopy=A;
-
-
-//initalise L
-for(int i=0;i<l;i++){
-	for(int k=0;k<l;k++){
-	if(k<i){L[k][i]=0;}
-	else if(k==i){L[k][i]=1;}
-	}
-}
-
-
-
-    for(int i=0;i<A[0].size();i++){
-    	for(int k=0;k<l;k++){
-		 if(k==i){
-			if(A[k][i]==0&&k==(l-1)){A=Acopy;throw 000; }      //if last diagonal elemnt is 0(others have been set 1)
-			else if(A[k][i]==0){int p=0;while(A[p][i]==0&&p<l){p++;if(p==l){throw 002;}} addVector(A[k],A[p]);}//ifdiagonalelement is0
-			}
- 		else if(k>i)
-		{
-		vector<double> p=A[i];
-		double a=A[k][i]/A[i][i];
-		multVector(p,-a);
-		L[k][i]=a;
-		addVector(A[k],p);
-		}
-	}
-    }
-
+vcc L = getInternal(A,"lower");vcc Acopy=A;
+A = getInternal(A,"upper");
 for(int i=0;i<l;i++){
 	for(int j=0;j<l;j++){cout<<L[i][j]<<"\t";}
 	cout<<" | ";
@@ -201,7 +203,6 @@ for(int i=0;i<l;i++){
 	cout<<endl;
 
    }
-
 //LU decomposition completed
 //Solving 
 vector<double> Z(l);
