@@ -52,9 +52,6 @@ public:
 //Inverse
 void invert();
 };
-//Linear algebra
-vector<double> getX(vcc A, vector<double> B);
-
 
 
 //LRU cache
@@ -87,8 +84,9 @@ struct LRUCache {
 };
 
 
-
-
+//Linear algebra
+vector<double> getX(vcc A, vector<double> B,LRUCache& cache);
+vector<double> getX(vcc A, vector<double> B);
 
 
 

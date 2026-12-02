@@ -115,11 +115,13 @@ try{
 			}
 		}
 	if(flag == "lower") return L;	
-	if(flag == "upper") return A; 
+	if(flag == "upper") return A;
+       	throw 404; 	
 	}
 }
 catch(int myNum){
-	cout<<"Error: "<<myNum;
+	if(myNum==345){cout<<"Error: "<<myNum;}cout<<" matrix is not square\n ";}
+	else if(myNum==404){cout<<"Error: "<<myNum<<" invalid Flag\n";}
 }
 
 } // get internal end
@@ -187,15 +189,44 @@ swap(arr,Iden);
 
                                                    //Linear Algebra
 
-
-vector<double> getX(vcc A,vector<double> B)
+vector<double> getX(vcc A,vector<double> B){LRUCache temp(1);return  getX(A, B, temp);}
+vector<double> getX(vcc A,vector<double> B,LRUCache& cache)
 {
 try{
     if(A.size()!=A[0].size()){throw 000;}
     if(A.size()!=B.size()){throw 001;}
 int l=A.size();
-vcc L = getInternal(A,"lower");vcc Acopy=A;
-A = getInternal(A,"upper");
+vcc L( l,vector<double> (l) );vcc Acopy=A;vcc nullvct = {{0}};
+if((cache.getL(A))!=nullvct){L = cache.getL(A) ; A = cache.getU(A) ;}
+else{
+//initalise L
+for(int i=0;i<l;i++){
+	for(int k=0;k<l;k++){
+	if(k<i){L[k][i]=0;}
+	else if(k==i){L[k][i]=1;}
+	}
+}
+
+
+
+    for(int i=0;i<A[0].size();i++){
+    	for(int k=0;k<l;k++){
+		 if(k==i){
+			if(A[k][i]==0&&k==(l-1)){A=Acopy;throw 000; }      //if last diagonal elemnt is 0(others have been set 1)
+			else if(A[k][i]==0){int p=0;while(A[p][i]==0&&p<l){p++;if(p==l){throw 002;}} addVector(A[k],A[p]);}//ifdiagonalelement is0
+			}
+ 		else if(k>i)
+		{
+		vector<double> p=A[i];
+		double a=A[k][i]/A[i][i];
+		multVector(p,-a);
+		L[k][i]=a;
+		addVector(A[k],p);
+		}
+	}
+    }
+
+>>>>>>> integrate2
 for(int i=0;i<l;i++){
 	for(int j=0;j<l;j++){cout<<L[i][j]<<"\t";}
 	cout<<" | ";
@@ -203,6 +234,8 @@ for(int i=0;i<l;i++){
 	cout<<endl;
 
    }
+cache.put(Acopy , L , A);
+}
 //LU decomposition completed
 //Solving 
 vector<double> Z(l);
@@ -240,7 +273,7 @@ catch(int myNum){
 					//LRU cache
 
 
-Node::Node(){next=nullptr;prev=nullptr;/*std::cout << "\033[38;5;208m" << "Node created" << "\033[0m\n";*/}//Node constr
+Node::Node(){next=nullptr;prev=nullptr;/*std::cout << "\033[38;5;208m" << "Node created" << "\033[0m\n";*/} //Node constructor
 
 LRUCache::LRUCache(int capacity){			//Constructor
 cout<<"\033[34m"<<"cache making\n";
@@ -273,8 +306,8 @@ vcc LRUCache::getL(vcc key){				//GET L
 		return wat_lev->Lower;
 	}
 	else{
-		cout<<"getL crashed no key-val put. Key row1: ";
-		for(int j=0;j< key.size();j++){cout<<key[0][j];}
+		cout<<"cache miss, key-val put. Key row1: ";
+		for(int j=0;j< key.size();j++){cout<<key[0][j]<<" ";}
 		cout<<endl;
 		return {{0}};
        	}
@@ -294,8 +327,8 @@ vcc LRUCache::getU(vcc key){				//GET U
 		return wat_lev->Upper;
 	}
 	else{
-		cout<<"getU crashed no key-val put. Key row1: ";
-		for(int j=0;j< key.size();j++){cout<<key[0][j];}
+		cout<<"cache miss, key-val put. Key row1: ";
+		for(int j=0;j< key.size();j++){cout<<key[0][j]<<" ";}
 		cout<<endl;
 		return {{0}};
 
