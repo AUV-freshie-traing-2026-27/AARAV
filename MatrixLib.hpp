@@ -24,10 +24,10 @@ public:
 	matrix_init(vcc something);
 
    	//set functions
-      void setMatrix(vcc name);
-     void setRow(int i,vector<double> val);
-    void setColumn(int i,vector<double> val);
-   void setElement(int i,int j, double val); 
+	void setMatrix(vcc name);
+	void setRow(int i,vector<double> val);
+	void setColumn(int i,vector<double> val);
+	void setElement(int i,int j, double val); 
 
 
 
@@ -50,7 +50,7 @@ public:
 	}
 
 //Inverse
-void invert();
+	void invert();
 };
 
 
@@ -83,7 +83,19 @@ struct LRUCache {
 
 };
 
+class vccHash1(){
+	size_t operator() (const vcc p) const
+	{
+		int pow = 1;unsigned int starter = 0;
+		for(int i=0;i<p.size();i++){
+			starter = starter+p[i][i]*pow;
+			pow = pow*10;
+		}
+			return hash<int>()(starter);
+	}
 
+
+}
 //Linear algebra
 vector<double> getX(vcc A, vector<double> B,LRUCache& cache);
 vector<double> getX(vcc A, vector<double> B);

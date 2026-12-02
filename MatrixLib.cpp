@@ -175,7 +175,7 @@ for(int i=arr.size()-1;i>=0;i--){
 		 }	
 	}
 }
-cout<<endl<<endl<<endl<<endl;
+cout<<endl<<endl;
 swap(arr,Iden);
 }catch(int myNum){
 	cout<<"Error : "<<myNum<<endl;
