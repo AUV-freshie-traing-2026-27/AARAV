@@ -240,7 +240,7 @@ catch(int myNum){
 					//LRU cache
 
 
-Node::Node(){next=nullptr;prev=nullptr;}		//Node constructor
+Node::Node(){next=nullptr;prev=nullptr;/*std::cout << "\033[38;5;208m" << "Node created" << "\033[0m\n";*/}//Node constr
 
 LRUCache::LRUCache(int capacity){			//Constructor
 cout<<"\033[34m"<<"cache making\n";
@@ -248,7 +248,6 @@ cout<<"\033[34m"<<"cache making\n";
 	{//temp scope
 	Node* temp = Head;
 	for(int i=1;i<=capacity;i++){
-		std::cout << "\033[38;5;208m" << "Node created" << "\033[0m\n";
 		Tail->next = new Node;
 		Tail->next->prev=Tail;
 		Tail->next->next=temp;
