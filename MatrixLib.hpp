@@ -52,9 +52,6 @@ public:
 void invert();
 };
 
-//Linear algebra
-vector<double> getX(vcc A, vector<double> B);
-
 
 
 //LRU cache
@@ -68,7 +65,7 @@ struct Node {
 	Node* prev;
 	
 	Node();
-	~Node(){cout<<"\033[31m"<<"Node destroyed         "<<"\033[0m";}
+//	~Node(){cout<<"\033[31m"<<"Node destroyed         "<<"\033[0m";}
 };
 
 struct LRUCache {
@@ -87,8 +84,9 @@ struct LRUCache {
 };
 
 
-
-
+//Linear algebra
+vector<double> getX(vcc A, vector<double> B,LRUCache& cache);
+vector<double> getX(vcc A, vector<double> B);
 
 
 

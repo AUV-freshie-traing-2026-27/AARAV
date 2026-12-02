@@ -157,16 +157,16 @@ swap(arr,Iden);
 
                                                    //Linear Algebra
 
-
-vector<double> getX(vcc A,vector<double> B)
+vector<double> getX(vcc A,vector<double> B){LRUCache temp(1);return  getX(A, B, temp);}
+vector<double> getX(vcc A,vector<double> B,LRUCache& cache)
 {
 try{
     if(A.size()!=A[0].size()){throw 000;}
     if(A.size()!=B.size()){throw 001;}
 int l=A.size();
-vcc L( l,vector<double> (l) );vcc Acopy=A;
-
-
+vcc L( l,vector<double> (l) );vcc Acopy=A;vcc nullvct = {{0}};
+if((cache.getL(A))!=nullvct){L = cache.getL(A) ; A = cache.getU(A) ;}
+else{
 //initalise L
 for(int i=0;i<l;i++){
 	for(int k=0;k<l;k++){
@@ -201,7 +201,8 @@ for(int i=0;i<l;i++){
 	cout<<endl;
 
    }
-
+cache.put(Acopy , L , A);
+}
 //LU decomposition completed
 //Solving 
 vector<double> Z(l);
@@ -239,7 +240,7 @@ catch(int myNum){
 					//LRU cache
 
 
-Node::Node(){next=nullptr;prev=nullptr;}		//Node constructor
+Node::Node(){next=nullptr;prev=nullptr;/*std::cout << "\033[38;5;208m" << "Node created" << "\033[0m\n";*/} //Node constructor
 
 LRUCache::LRUCache(int capacity){			//Constructor
 cout<<"\033[34m"<<"cache making\n";
@@ -247,7 +248,6 @@ cout<<"\033[34m"<<"cache making\n";
 	{//temp scope
 	Node* temp = Head;
 	for(int i=1;i<=capacity;i++){
-		std::cout << "\033[38;5;208m" << "Node created" << "\033[0m\n";
 		Tail->next = new Node;
 		Tail->next->prev=Tail;
 		Tail->next->next=temp;
@@ -273,8 +273,8 @@ vcc LRUCache::getL(vcc key){				//GET L
 		return wat_lev->Lower;
 	}
 	else{
-		cout<<"getL crashed no key-val put. Key row1: ";
-		for(int j=0;j< key.size();j++){cout<<key[0][j];}
+		cout<<"cache miss, key-val put. Key row1: ";
+		for(int j=0;j< key.size();j++){cout<<key[0][j]<<" ";}
 		cout<<endl;
 		return {{0}};
        	}
@@ -294,8 +294,8 @@ vcc LRUCache::getU(vcc key){				//GET U
 		return wat_lev->Upper;
 	}
 	else{
-		cout<<"getU crashed no key-val put. Key row1: ";
-		for(int j=0;j< key.size();j++){cout<<key[0][j];}
+		cout<<"cache miss, key-val put. Key row1: ";
+		for(int j=0;j< key.size();j++){cout<<key[0][j]<<" ";}
 		cout<<endl;
 		return {{0}};
 
