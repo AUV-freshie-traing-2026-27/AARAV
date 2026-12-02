@@ -209,22 +209,21 @@ for(int i=0;i<l;i++){
 
 
 
-    for(int i=0;i<A[0].size();i++){
-    	for(int k=0;k<l;k++){
-		 if(k==i){
+for(int i=0;i<A[0].size();i++){
+	for(int k=0;k<l;k++){
+		if(k==i){
 			if(A[k][i]==0&&k==(l-1)){A=Acopy;throw 000; }      //if last diagonal elemnt is 0(others have been set 1)
 			else if(A[k][i]==0){int p=0;while(A[p][i]==0&&p<l){p++;if(p==l){throw 002;}} addVector(A[k],A[p]);}//ifdiagonalelement is0
-			}
- 		else if(k>i)
-		{
-		vector<double> p=A[i];
-		double a=A[k][i]/A[i][i];
-		multVector(p,-a);
-		L[k][i]=a;
-		addVector(A[k],p);
+		}
+ 		else if(k>i){
+			vector<double> p=A[i];
+			double a=A[k][i]/A[i][i];
+			multVector(p,-a);
+			L[k][i]=a;
+			addVector(A[k],p);
 		}
 	}
-    }
+}
 
 for(int i=0;i<l;i++){
 	for(int j=0;j<l;j++){cout<<L[i][j]<<"\t";}
