@@ -120,8 +120,8 @@ try{
 	}
 }
 catch(int myNum){
-	if(myNum==345){cout<<"Error: "<<myNum;}cout<<" matrix is not square\n ";}
-	else if(myNum==404){cout<<"Error: "<<myNum<<" invalid Flag\n";}
+	if(myNum==345){cout<<"Error: "<<myNum;cout<<" matrix is not square\n ";}
+	if(myNum==404){cout<<"Error: "<<myNum<<" invalid Flag\n";}
 }
 
 } // get internal end
@@ -226,7 +226,6 @@ for(int i=0;i<l;i++){
 	}
     }
 
->>>>>>> integrate2
 for(int i=0;i<l;i++){
 	for(int j=0;j<l;j++){cout<<L[i][j]<<"\t";}
 	cout<<" | ";
