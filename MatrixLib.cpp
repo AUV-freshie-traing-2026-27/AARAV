@@ -306,7 +306,6 @@ vcc LRUCache::getU(vcc key){				//GET U
 }
 
 void LRUCache::put(vcc key,vcc low,vcc up){		//PUT
-cout<<"\033[34m"<<"put function started          "<<"\033[0m";
 	bool itin = 0;
 	Node* curr = Tail;
 	while(curr!=wat_lev){
@@ -339,7 +338,6 @@ cout<<"\033[34m"<<"put function started          "<<"\033[0m";
                         delete curr;
                         
                 }
-cout<<"\033[34m"<<"put function executed\n"<<"\033[0m";
 }
 
 
