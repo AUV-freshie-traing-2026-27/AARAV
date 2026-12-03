@@ -68,8 +68,27 @@ struct Node {
 //	~Node(){cout<<"\033[31m"<<"Node destroyed  \n"<<"\033[0m";}
 };
 
+
+struct vccHash {
+		public:
+	size_t operator() (const vcc& yehcheez) const
+	{
+		size_t k = 0;   //k ko size_t only for overflow control
+		for(int i=0;i<yehcheez.size();i++){
+			std::hash<double> temp1; //hashing the double into size_t to keep the decimal
+			k =k*17+(temp1.operator()(yehcheez[i][i])); 
+		}
+		return std::hash<size_t>{}(k);
+		/*
+		std::hash<size_t> temp2;
+		return temp2(k); same as temp2.operator()(k)  */
+
+	}
+};
+
 struct LRUCache {
 		public:
+	std::unordered_map<vcc , Node* , vccHash> Store;
 	Node* Head  = new Node;
 	Node* Tail = new Node;
 	Node* wat_lev = Tail;
@@ -83,19 +102,6 @@ struct LRUCache {
 
 };
 
-class vccHash1(){
-	size_t operator() (const vcc p) const
-	{
-		int pow = 1;unsigned int starter = 0;
-		for(int i=0;i<p.size();i++){
-			starter = starter+p[i][i]*pow;
-			pow = pow*10;
-		}
-			return hash<int>()(starter);
-	}
-
-
-}
 //Linear algebra
 vector<double> getX(vcc A, vector<double> B,LRUCache& cache);
 vector<double> getX(vcc A, vector<double> B);
