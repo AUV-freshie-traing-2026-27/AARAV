@@ -355,12 +355,11 @@ void LRUCache::put(vcc key,vcc low,vcc up){		//PUT
 		wat_lev->Lower = low;
 		wat_lev->Upper = up;
 
-		if(!itin){curr = Tail->next;}                                       //put condition
+		if(!itin){curr = Tail->next;Store.erase(curr->val);}                                       //put condition
                         
 		curr->prev->next = curr->next;
                 curr->next->prev = curr->prev;  
                         delete curr;
-                        
                 }
 }
 
