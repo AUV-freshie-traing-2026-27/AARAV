@@ -175,7 +175,7 @@ for(int i=arr.size()-1;i>=0;i--){
 		 }	
 	}
 }
-cout<<endl<<endl<<endl<<endl;
+cout<<endl<<endl;
 swap(arr,Iden);
 }catch(int myNum){
 	cout<<"Error : "<<myNum<<endl;
@@ -294,10 +294,8 @@ vcc LRUCache::getL(vcc key){				//GET L
 
 	bool itin=0;		  			
 	Node* curr = Tail;
-	while (curr!=wat_lev){
-		curr = curr->next;
-		if((curr->val)==key){itin = 1;break;}
-	}
+	if(Store.contains(key)){itin = 1 ; curr = Store[key] ; }
+	
 					
 	if(itin){					//getL condition
 		put(key, curr->Lower, curr->Upper);
@@ -316,10 +314,8 @@ vcc LRUCache::getU(vcc key){				//GET U
 	
 	bool itin = 0;	
 	Node* curr =Tail;
-	while (curr!=wat_lev){
-		curr = curr->next;
-		if(curr->val==key){itin = 1;break;}
-	}
+	if(Store.contains(key)){itin = 1; curr = Store[key];}
+
 	if(itin){					//getL condition
 		put(key , curr->Lower, curr->Upper);
 		return wat_lev->Upper;
@@ -338,35 +334,32 @@ vcc LRUCache::getU(vcc key){				//GET U
 void LRUCache::put(vcc key,vcc low,vcc up){		//PUT
 	bool itin = 0;
 	Node* curr = Tail;
-	while(curr!=wat_lev){
-		curr=curr->next;
-		if(curr->val==key){itin = 1;break;}
+	if(Store.contains(key)){itin = 1; curr = Store[key];}	
+	
+	if((!itin)&&(wat_lev!=Head->prev)) {
+		wat_lev=wat_lev->next;  
+		wat_lev->val=key;Store[key] = wat_lev;
+		wat_lev->Lower = low;
+		wat_lev->Upper = up;
 	}
-                if((!itin)&&(wat_lev!=Head->prev)) {
-                        wat_lev=wat_lev->next;  
-                        wat_lev->val=key;
-                        wat_lev->Lower = low;
-                        wat_lev->Upper = up;
-                }
-                else {
-			{//temp scope
-			Node* temp = wat_lev->next;
-                        wat_lev->next = new Node;
-                        wat_lev->next->prev = wat_lev;
-                        wat_lev = wat_lev->next;
-                        temp->prev = wat_lev;wat_lev->next = temp; 
-	   		}//killer	
+        else {
+		{//temp scope
+		Node* temp = wat_lev->next;
+		wat_lev->next = new Node;
+		wat_lev->next->prev = wat_lev;
+		wat_lev = wat_lev->next;
+		temp->prev = wat_lev;wat_lev->next = temp; 
+	   	}//killer	
                         
-                        wat_lev->val = key;
-                        wat_lev->Lower = low;
-                        wat_lev->Upper = up;
+		wat_lev->val = key;Store[key] = wat_lev;
+		wat_lev->Lower = low;
+		wat_lev->Upper = up;
 
-                        if(!itin){curr = Tail->next;}                                       //put condition
+		if(!itin){curr = Tail->next;Store.erase(curr->val);}                                       //put condition
                         
-			curr->prev->next = curr->next;
-                        curr->next->prev = curr->prev;  
+		curr->prev->next = curr->next;
+                curr->next->prev = curr->prev;  
                         delete curr;
-                        
                 }
 }
 
