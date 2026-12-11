@@ -60,28 +60,34 @@ class LinearModel:
         self.cost_grad_update()
 
     def train(self,depth,target_cost):
-        i = 0
+        i = 0;
         while i < depth  :
-            if(self.cost < target_cost) :
-                break
-            elif(self.cost > 1e10) :
-                self.lr = self.lr/10
-                x = int(self.cost/1e10)
-                self.parameter = [[float(x),float(x+1)]]
-                self.cost_update();self.cost_grad_update();
-                print("Parameters Changed to ",x ,x+1,file = self.log)
-            elif(self.cost < 10 and self.lr < 1) :
-                self.lr = self.lr*2
-                print("learning rate set to " , self.lr,file = self.log )
-            else :
-                self.step()
-                print("\t\t\tIteration : ",i,file = self.log )
-                print("Cost is ",self.cost,file = self.log)
-                print("Cost gradient is " ,self.cost_grad,file = self.log)
-                print("\n\n",file = self.log)
-            if(i%50 == 0):
-                print("Training in process,iteration number: ",i," passed ")
-            i = i + 1
+                if(self.cost < target_cost) :
+                    break
+                elif(self.cost > 1e5) :
+                    self.lr = self.lr/10
+                    x = int(self.cost/1e10)
+                    self.parameter = [[float(x),float(x+1)]]
+                    self.cost_update();self.cost_grad_update();
+                    print("Parameters Changed to ",x ,x+1,file = self.log)
+                else :
+                    prev_cost = self.cost
+                    self.step()
+                    print("\t\t\tIteration : ",i,file = self.log )
+                    print("Cost is ",self.cost,file = self.log)
+                    print("Cost gradient is " ,self.cost_grad,"at step size ",self.lr,file = self.log)
+                    print(self.parameter[0],file = self.log)
+                    print("\n\n",file = self.log)
+                    ratio = (self.cost - prev_cost)/prev_cost
+                    if(ratio > - 0.001 and ratio < 0 ) :
+                       self.lr = self.lr*2
+                    elif(ratio > 0) :
+                        self.lr = self.lr/2
+                    else :
+                        pass
+                if(i%50 == 0):
+                    print("Training in process,iteration number: ",i," passed ")
+                i = i + 1
         print("Train ended at cost",self.cost)
 
 
