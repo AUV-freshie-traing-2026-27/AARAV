@@ -41,12 +41,17 @@ public:
 	//matrix operations
 	matrix_init operator+ (const matrix_init rhs) 
 	{
-	 return matrix_init(addMatrix(arr,rhs.arr));
+	if( (this->arr.size()!=rhs.arr.size()) || (this->arr[0].size()!=rhs.arr[0].size()) ){
+	 vcc p ={{0}};
+	 cout<<"Cannot add,matrices of different size, output is null matrix of 1x1\n";
+	 return matrix_init(p);
+	}
+	else {return matrix_init(addMatrix(this->arr,rhs.arr));}
 	}
 
 	matrix_init operator* (const matrix_init rhs)
 	{
-	return matrix_init(multiplyMatrix(arr,rhs.arr));
+	return matrix_init(multiplyMatrix(this->arr,rhs.arr));
 	}
 
 //Inverse

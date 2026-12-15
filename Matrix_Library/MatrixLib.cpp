@@ -38,7 +38,7 @@ void matrix_init::display(){
 
 vcc addMatrix(vcc A,vcc B){
 	matrix_init p(A);
-       
+      if( (A.size()==B.size())&&(A[0].size()==B.size()) ){ 
 	for(int i=0;i<A.size();i++){
 		for(int j=0;j<A[0].size();j++){
 			p.setElement(i,j,A[i][j]+B[i][j]);
@@ -47,6 +47,11 @@ vcc addMatrix(vcc A,vcc B){
 		
 	}
 	return p.getMatrix();
+      }
+      else{
+	cout<<"Cannot add,matrices of different size,output is null matrix of 1x1\n";
+	return {{0}};	
+      }
 }
 
 
