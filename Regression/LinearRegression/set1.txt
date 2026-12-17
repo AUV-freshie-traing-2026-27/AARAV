@@ -1,6 +1,13 @@
-1 2
-2 4
-4 8
-5 10
-6 12
-9 18
+#Give in format 
+#Dimension of y "x" Dimension of x "x" Dimensions of preceeding layers
+1x1
+
+2,1
+4,2
+6,3
+8,4
+#9,9,1,1,1,1
+#8,8,3,3,3,3
+#Yeh comment hai
+#4,4,2,2,2,2 
+
