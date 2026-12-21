@@ -172,7 +172,7 @@ class LinearModel:
         return num_y
 #Cost managing functions
     def cost_update(self):
-        # Σ(yi - bi - sum_x)**2
+        # Σ(yi - bi - sum_x)**2 across examples
         total = 0
         for pahad in self.database:
             per_example = 0
@@ -182,6 +182,9 @@ class LinearModel:
                 y = y + 1
             del y
             total = total + per_example
+        if(len(self.database) == 0 ):
+            print("DataBase empty")
+            return
         total = total/len(self.database)
         print("Updated Cost from" , self.cost ,"to",total,file = self.log)
         self.cost = total
@@ -189,8 +192,8 @@ class LinearModel:
         return
 
     def cost_grad_update(self):
-        #delC/delw₁₁ = -2x₁₁{ (y1-b1) - n(sum_x) }   delC/delw₁₂ = -2x₁₂{ (y1-b1) - n(sum_x) }
-        #delC/delb₁ = -2  { (yi-bi) - n(sum_x) }    n is number of y
+        #delC/delw₁₁ = -2x₁₁{ (y1-b1) - (sum_x) }   delC/delw₁₂ = -2x₁₂{ (y1-b1) - (sum_x) }
+        #delC/delb₁ = -2  { (yi-bi) - (sum_x) }  
         total = ParameterContainer(self.dimensions)
         for pahad in self.database:
             y = 0
@@ -198,7 +201,7 @@ class LinearModel:
                 w = 0
                 total.get(0,y)[0] += (-2)*(1)*(pahad[y]-self.parameters.get(0,y)[0]-self.sum_x(pahad,0,y))
                 while w < self.dimensions[1]:
-                    total.get(0,y)[1+w] += (-2)*(pahad[self.dimensions[0]+w])*(self.sum_y(pahad,0) - self.dimensions[0]*(self.sum_x(pahad,0,y)) )
+                    total.get(0,y)[1+w] += (-2)*(pahad[self.dimensions[0]+w])*(pahad[y]-self.parameters.get(0,y)[0]-self.sum_x(pahad,0,y))
                     w = w + 1
                 del w
                 y = y + 1
@@ -229,7 +232,7 @@ class LinearModel:
     def train(self,depth,target_cost):
         i = 1
         while i <= depth  :
-                print("\n Iteration number:",i,file = self.log)
+                print("\t\t\tIteration : ",i,file = self.log )
                 if(self.cost < target_cost) :
                     break
                 elif(self.cost > 1e5) :
@@ -241,7 +244,6 @@ class LinearModel:
 #                    print("Parameters Changed to ",x ,x+1,file = self.log)
                 else :
                     prev_cost = self.cost
-                    print("\t\t\tIteration : ",i,file = self.log )
                     self.step()
                     ratio = (self.cost - prev_cost)/prev_cost
                     if(ratio > - 0.001 and ratio < 0 ) :
