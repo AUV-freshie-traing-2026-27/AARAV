@@ -1,3 +1,5 @@
+import math
+
 class ParameterContainer:
     '''
     Structure is as follows
@@ -137,7 +139,7 @@ class LinearModel:
                 continue
             int_temp = []
             for numb in str_temp:
-                int_temp.append(int(numb))
+                int_temp.append(float(numb))
             print("Added" , int_temp,"to Linear Model  database ",file = self.log)
             self.database.append(int_temp)
             i = i + 1
@@ -276,4 +278,50 @@ class LinearModel:
         return eqn
 
                                                                             
+class LogModel(LinearModel):
+    '''
+    Need to Re-Define
+        Cost_update
+        Cost_grad_update
+        __repr__
+        funkshun
+    Add
+        Output layer z
+    '''
+    #initialiser is same,it reads data as probability 1,probability 2....x1,x2,x3,x4
+    def funkshun(self,num):
+        return 1/(1+math.e**(-num))
+    def cost_update(self):
+        pass
+    def z(self,example):
+        tree = []
+        for i in range(self.dimensions[0]):
+            tree.append(self.funkshun( self.sum_x(example,0,i) + self.parameters.get(0,i)[0] ))
+                       #  sigmoid of Σwi*xi + b
+        return tree
+   
+    def cost_update(self):
+        total = 0;
+        for pahad in self.database:
+            prob = self.z(pahad);per_example = 0;
+            for y in range(self.dimensions[0]):
+                print(pahad[y],"*",math.log(prob[y])," + ",(1-pahad[y]),"*",math.log(1-prob[y]))
+                per_example += pahad[y]*math.log(prob[y]) + (1-pahad[y])*math.log(1-prob[y])
+            total += per_example
+        if(len(self.database) == 0):
+            return
+        total *= (1/len(self.database))
+        print("Changed Cost from",self.cost," to ",total , "\n" , file = self.log)
+        self.cost = total
+        return total
+    
+    def cost_grad_update(self):
+        total = parameterContainer(self.dimensions)
+        for pahad in self.database:
+            prob = self.z(pahad);
+            for y in range(self.dimensions[0]):
+                
+
+
+
 
