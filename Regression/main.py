@@ -10,6 +10,5 @@ Model2.train(10000,0.0001)
 print(Model2)
 '''
 Model3 = src.LogModel("set3.txt")
-ex1 = Model3.database[0]
-Model3.cost_update()
-print(Model3.cost)
+Model3.train(5000,0.001)
+print(Model3)

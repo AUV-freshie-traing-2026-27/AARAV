@@ -85,7 +85,7 @@ class ParameterContainer:
                 g += "    "
                 Node += 1
             del Node
-            g += "\n\n"
+            g += "\n"
             layer += 1
         del layer
         g += "-------------\n"
@@ -151,7 +151,7 @@ class LinearModel:
         self.parameters = ParameterContainer(self.dimensions)
         self.cost = 0.0; self.cost_grad = ParameterContainer(self.dimensions); self.lr = 0.01 ;
         self.cost_update(); self.cost_grad_update();
-        print("\n\nInitliaser Complete\n\nDatabase set to\n",self.database,"\n\n","Cost initially is ",self.cost,"\n\nCost gradient at start is",self.cost_grad,"\nlr set to ",self.lr,"\n\n",file = self.log)
+        print("\nInitliaser Complete\nDatabase set to\n",self.database,"\n","Cost initially is ",self.cost,"\nCost gradient at start is",self.cost_grad,"lr set to ",self.lr,"\n\n",file = self.log)
 
 #Two Helper functions 
     def sum_x(self,example,layer,index):
@@ -220,15 +220,15 @@ class LinearModel:
 #Controlling the training part
     def step(self):
         self.cost_grad *= (-1)*(self.lr)
-        print("Parameters changed from, ", self.parameters,"to" , file = self.log )
+        print("Parameters changed from, ", self.parameters,"to",end="" , file = self.log )
         self.parameters += self.cost_grad
-        print("this " , self.parameters,file = self.log)
+        print(self.parameters,file = self.log)
         self.cost_grad *= (-1)*(1/self.lr)
         self.cost_update()
         self.cost_grad_update()
         print("Cost is ",self.cost,file = self.log)
         print("Cost gradient is " ,self.cost_grad,"at step size ",self.lr,file = self.log)
-        print("\n\n",file = self.log)
+        print("\n\n\n\n",file = self.log)
 
 
     def train(self,depth,target_cost):
@@ -240,10 +240,11 @@ class LinearModel:
                 elif(self.cost > 1e5) :
                     self.lr = self.lr/10
                     x = int(self.cost/1e10)
-#                    self.parameters = [[float(x),float(x+1)]]
+                    self.parameters *= 0
+                    self.paarameters += x
                     self.cost_update();self.cost_grad_update();
                     print("Cost went above thershold",file = self.log)
-#                    print("Parameters Changed to ",x ,x+1,file = self.log)
+                    print("Parameters Changed ",file = self.log)
                 else :
                     prev_cost = self.cost
                     self.step()
@@ -262,7 +263,6 @@ class LinearModel:
   
 
     def __repr__(self):
-
         eqn = "\n"
         y = 0
         while y < self.dimensions[0]:
@@ -280,6 +280,10 @@ class LinearModel:
                                                                             
 class LogModel(LinearModel):
     '''
+    Concept(for self reference atleast)
+    probability = 1/(1+y^-y) which is z in my case
+    cost is -logz
+
     Need to Re-Define
         Cost_update
         Cost_grad_update
@@ -294,6 +298,7 @@ class LogModel(LinearModel):
     def cost_update(self):
         pass
     def z(self,example):
+        #probability
         tree = []
         for i in range(self.dimensions[0]):
             tree.append(self.funkshun( self.sum_x(example,0,i) + self.parameters.get(0,i)[0] ))
@@ -301,27 +306,41 @@ class LogModel(LinearModel):
         return tree
    
     def cost_update(self):
+        # -logz
         total = 0;
         for pahad in self.database:
             prob = self.z(pahad);per_example = 0;
             for y in range(self.dimensions[0]):
-                print(pahad[y],"*",math.log(prob[y])," + ",(1-pahad[y]),"*",math.log(1-prob[y]))
                 per_example += pahad[y]*math.log(prob[y]) + (1-pahad[y])*math.log(1-prob[y])
             total += per_example
         if(len(self.database) == 0):
             return
-        total *= (1/len(self.database))
-        print("Changed Cost from",self.cost," to ",total , "\n" , file = self.log)
+        total *= (-1/len(self.database))
         self.cost = total
         return total
     
     def cost_grad_update(self):
-        total = parameterContainer(self.dimensions)
+        # (z-1)xi     the extra minus is from -->"-"<--logz, kripiyan ispe aadha ghanta na lagaye
+        total = ParameterContainer(self.dimensions)
         for pahad in self.database:
-            prob = self.z(pahad);
+            prob = self.z(pahad)
             for y in range(self.dimensions[0]):
-                
+                total.get(0,y)[0] += pahad[y]*(prob[y]-1) + (1-pahad[y])*(prob[y])
+                for x in range(self.dimensions[1]):
+                    total.get(0,y)[1+x] += pahad[y]*(prob[y]-1)*pahad[self.dimensions[0]+x] + (1-pahad[y])*(prob[y])*pahad[self.dimensions[0]+x]
+        if len(self.database) == 0:
+            print("DataBase empty")
+            return
+        total *= 1/len(self.database)
+        self.cost_grad *= 0
+        self.cost_grad += total
+        del total
+        return
 
-
-
+    def __repr__(self):
+        eqn = "\n"
+        for pahad in self.database: 
+            eqn += str(pahad)+"\t is predicted as "+str(self.z(pahad))+"\n"
+        return eqn
+        
 
