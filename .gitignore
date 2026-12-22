@@ -4,4 +4,5 @@
 a.out 
 .file.cpp.swp
 .gitignore.swp
-Regression/LinearRegression/__pycache__/
+Regression/__pycache__/
+
