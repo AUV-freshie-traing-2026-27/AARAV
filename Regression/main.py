@@ -11,4 +11,4 @@ print(Model2)
 '''
 Model3 = src.LogModel("set3.txt")
 Model3.train(5000,0.001)
-print(Model3)
+print(Model3.predict(2,4,9))

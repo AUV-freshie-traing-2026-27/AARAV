@@ -337,6 +337,13 @@ class LogModel(LinearModel):
         del total
         return
 
+
+    def predict(self,Sun,Cloud,Humidity):
+        tree = [Sun,Cloud,Humidity]
+        for i in range(self.dimensions[0]):
+            tree.insert(0,0)
+        return self.z(tree)
+
     def __repr__(self):
         eqn = "\n"
         for pahad in self.database: 
